@@ -1,0 +1,44 @@
+//POSTGRES
+CREATE DATABASE IF NOT EXISTS inventario_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE inventario_db;
+
+-- ============================================
+-- Tabla: articulo
+-- ============================================
+DROP TABLE IF EXISTS articulo;
+CREATE TABLE articulo (
+    idArticulo INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    precio DOUBLE NOT NULL
+);
+
+-- Insertar un dato inicial
+INSERT INTO articulo (nombre, precio)
+VALUES ('Cuaderno Universitario', 7.90);
+
+
+
+
+//Mysql
+-- ============================================
+-- Tabla: movimiento
+-- ============================================
+DROP TABLE IF EXISTS movimiento;
+CREATE TABLE movimiento (
+    idMovimiento INT AUTO_INCREMENT PRIMARY KEY,
+    idArticulo INT NOT NULL,
+    tipoMovimiento VARCHAR(50) NOT NULL,
+    cantidad DOUBLE NOT NULL,
+    estado BOOLEAN NOT NULL DEFAULT TRUE,
+
+    -- Clave foránea hacia articulo
+    CONSTRAINT fk_movimiento_articulo
+        FOREIGN KEY (idArticulo) REFERENCES articulo(idArticulo)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- Insertar un movimiento inicial
+INSERT INTO movimiento (idArticulo, tipoMovimiento, cantidad, estado)
+VALUES (1, 'Entrada', 20.0, TRUE);
+
+

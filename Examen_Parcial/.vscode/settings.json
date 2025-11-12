@@ -1,0 +1,6 @@
+{
+    "java.project.sourcePaths": [
+        "msSeguridad/src/main/java/com/example/msSeguridad/entity"
+    ],
+    "java.compile.nullAnalysis.mode": "automatic"
+}
